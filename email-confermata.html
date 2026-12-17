@@ -1,0 +1,23 @@
+---
+title: Fatto
+---
+<!-- Pagina usata come "Site URL" in Supabase: si apre dopo i link delle email (conferma account).
+     Supabase aggiunge "#...&type=signup" o "type=recovery": il testo cambia di conseguenza. -->
+<div class="card center">
+  <div class="big">✓</div>
+  <h1 id="title">Email confermata</h1>
+  <p id="text">Il tuo account Stop Wasting Time è attivo.</p>
+  <p class="muted" id="next">Torna nell'app o nell'estensione Chrome e premi <b>Accedi</b>. Puoi chiudere questa pagina.</p>
+</div>
+<script>
+  const params = new URLSearchParams(location.hash.slice(1) || location.search.slice(1));
+  if (params.get('type') === 'recovery') {
+    document.getElementById('title').textContent = 'Reimposta la password';
+    document.getElementById('text').textContent = "La password si cambia dall'app o dall'estensione, con il codice ricevuto per email.";
+    document.getElementById('next').innerHTML = 'Apri il login, premi <b>Password dimenticata?</b> e usa il codice. Puoi chiudere questa pagina.';
+  } else if (params.get('error')) {
+    document.getElementById('title').textContent = 'Link scaduto o già usato';
+    document.getElementById('text').textContent = "Richiedi una nuova email dall'app o dall'estensione.";
+    document.getElementById('next').textContent = 'Puoi chiudere questa pagina.';
+  }
+</script>
